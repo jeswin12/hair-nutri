@@ -76,4 +76,4 @@ Google Sign-In and RevenueCat need a development build (`eas build --profile dev
 Hair Nutri provides general nutrition information, not medical advice. Persistent or sudden hair loss should be assessed by a doctor or dermatologist.
 
 ---
-Built by **Jeswin Joy** · [LinkedIn](https://www.linkedin.com/in/jeswin-joy-capm%C2%AE-1455891b1/) · [GitHub](https://github.com/jeswin12)
+Built by **Jeswin Joy** · [LinkedIn](https://www.linkedin.com/in/jeswinjoy-ai/) · [GitHub](https://github.com/jeswin12)
