@@ -1,0 +1,57 @@
+{
+  "expo": {
+    "name": "Hair Nutri",
+    "slug": "hair-nutri",
+    "version": "1.0.1",
+    "scheme": "hair-nutri",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a0a0a"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.hairnutri.hairnutri",
+      "versionCode": 2,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0a0a0a"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#c87941"
+        }
+      ],
+      "expo-font",
+      "@react-native-community/datetimepicker",
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "webClientId": "920550658522-0ne8s7f8mduckmchoa3qrspr2kmff6e1.apps.googleusercontent.com",
+          "iosUrlScheme": "com.googleusercontent.apps.920550658522-0ne8s7f8mduckmchoa3qrspr2kmff6e1"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a2fe25f5-9ac5-436f-a000-4154cb7f1ed5"
+      }
+    },
+    "owner": "blackbird269"
+  }
+}
