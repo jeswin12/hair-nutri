@@ -29,7 +29,6 @@ Most hair-loss products push supplements, often with claims the evidence doesn't
 - **Grocery list:** generated from the plan.
 - **Daily nudges & reminders:** push notifications to keep users on plan.
 - **Science library & encyclopedia:** myth-vs-fact explainers and a searchable library of 59 hair-relevant foods.
-- **Progress photos:** private photo log stored in Supabase Storage.
 - **Freemium:** paywall and annual subscription via RevenueCat.
 - **Auth:** Google Sign-In backed by Supabase Auth.
 
@@ -48,7 +47,6 @@ Most hair-loss products push supplements, often with claims the evidence doesn't
    ├─ Quiz ──► Claude API ──► 7-day plan (cached on device + saved to Supabase)
    ├─ Supabase Auth (Google Sign-In)
    ├─ Supabase Postgres  (profiles, plans)
-   ├─ Supabase Storage   (progress photos)
    └─ RevenueCat         (subscription entitlements)
 ```
 
@@ -68,7 +66,7 @@ Google Sign-In and RevenueCat need a development build (`eas build --profile dev
 
 ## Roadmap
 - [ ] Move Claude calls to a Supabase Edge Function (server-side key, per-user rate limit)
-- [ ] Use the signed-in user's session token for storage writes instead of the anon key
+- [ ] Progress photos (private, per-user storage with row-level security)
 - [ ] Public Play Store release
 - [ ] Photo-based hair assessment (planned, not yet built)
 
