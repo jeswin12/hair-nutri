@@ -2,7 +2,7 @@
   "expo": {
     "name": "Hair Nutri",
     "slug": "hair-nutri",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "scheme": "hair-nutri",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -18,7 +18,7 @@
     },
     "android": {
       "package": "com.hairnutri.hairnutri",
-      "versionCode": 2,
+      "versionCode": 3,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0a0a0a"
