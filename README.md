@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/banner.jpg" width="100%"/></p>
+
 # Hair Nutri
 
 **Food-first nutrition plans for hair thinning and shedding.**
@@ -5,14 +7,16 @@ An Android app that turns a short quiz into a personalised 7-day meal plan aimed
 
 > Status: Google Play **closed testing** · React Native (Expo) · Supabase · Claude API · RevenueCat
 
-<!-- Add 3–4 screenshots to docs/screenshots and uncomment:
-<p float="left">
-  <img src="docs/screenshots/quiz.png" width="200"/>
-  <img src="docs/screenshots/plan.png" width="200"/>
-  <img src="docs/screenshots/grocery.png" width="200"/>
-  <img src="docs/screenshots/progress.png" width="200"/>
+<p align="center">
+  <img src="docs/screenshots/1-home.jpg" width="250"/>
+  <img src="docs/screenshots/2-plan-ready.jpg" width="250"/>
+  <img src="docs/screenshots/3-7-day-plan.jpg" width="250"/>
 </p>
--->
+<p align="center">
+  <img src="docs/screenshots/4-myth-vs-fact.jpg" width="250"/>
+  <img src="docs/screenshots/5-encyclopedia.jpg" width="250"/>
+  <img src="docs/screenshots/6-paywall.jpg" width="250"/>
+</p>
 
 ---
 
@@ -24,7 +28,7 @@ Most hair-loss products push supplements, often with claims the evidence doesn't
 - **AI-generated 7-day plan:** an LLM turns the profile into a personalised, food-based meal plan with explanations, plus one-tap meal swaps.
 - **Grocery list:** generated from the plan.
 - **Daily nudges & reminders:** push notifications to keep users on plan.
-- **Science library:** short, sourced explainers on nutrients and hair.
+- **Science library & encyclopedia:** myth-vs-fact explainers and a searchable library of 59 hair-relevant foods.
 - **Progress photos:** private photo log stored in Supabase Storage.
 - **Freemium:** paywall and annual subscription via RevenueCat.
 - **Auth:** Google Sign-In backed by Supabase Auth.
