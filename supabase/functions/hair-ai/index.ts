@@ -103,7 +103,7 @@ export function resolveProfile(raw: Answers) {
   if (dietType === "Pescatarian (fish only)" && allergies.includes("Seafood")) {
     dietType = "Eggetarian (veg + eggs)";
     notices.push(
-      "You chose pescatarian but are allergic to seafood, so your plan uses eggs, dairy and plant proteins instead of fish.",
+      `You chose pescatarian but are allergic to seafood, so your plan uses ${allergies.includes("Dairy") ? "eggs" : "eggs, dairy"} and plant proteins instead of fish.`,
     );
   }
   if (allergies.includes("Seafood")) animalFoods = animalFoods.filter((f) => !/fish|seafood/i.test(f));
