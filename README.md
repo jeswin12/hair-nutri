@@ -36,36 +36,46 @@ Most hair-loss products push supplements, often with claims the evidence doesn't
 | Layer | Choice |
 |---|---|
 | App | React Native 0.81, Expo SDK 54, Expo Router, TypeScript/JS |
-| Backend | Supabase (Postgres, Auth, Storage) |
-| AI | Anthropic Claude (Haiku 4.5) for plan generation and meal swaps |
+| Backend | Supabase (Postgres, Auth, Storage, Edge Functions) |
+| AI | Anthropic Claude (Haiku 4.5) via a Supabase Edge Function |
 | Payments | RevenueCat (Google Play Billing) |
 | Build & release | EAS Build → Google Play Console |
 
 ## Architecture
 ```
  Android app (Expo)
-   ├─ Quiz ──► Claude API ──► 7-day plan (cached on device + saved to Supabase)
+   ├─ Quiz ──► Supabase Edge Function "hair-ai" ──► Claude API
+   │             • builds every prompt server-side
+   │             • allergen safety check + retry
+   │             • per-device and global daily limits
+   │           ◄── 7-day plan (cached on device + saved to Supabase)
    ├─ Supabase Auth (Google Sign-In)
-   ├─ Supabase Postgres  (profiles, plans)
+   ├─ Supabase Postgres  (profiles, plans, usage limits)
    └─ RevenueCat         (subscription entitlements)
 ```
+The Claude API key lives only in Supabase secrets. It is never shipped in the app.
 
 ## Engineering decisions & lessons
+- **Server-side AI.** All Claude calls run in a Supabase Edge Function, so the API key never ships inside the app, prompts can be fixed without an app update, and usage is capped per device and per day to protect against abuse.
+- **Don't trust the AI alone for safety.** Testing showed the model sometimes ignored allergies (e.g. fish for a seafood allergy). Every plan and swap is now scanned in code for allergens; unsafe output is regenerated, and if it can't be made safe the user gets an error instead of an unsafe plan.
+- **Resolve conflicting inputs explicitly.** Contradictions such as "pescatarian + seafood allergy" are detected and converted to a safe diet, with a notice to the user.
 - **Food-first, evidence-led content.** Recommendations stay inside what the research supports; no supplement upsell, no medical diagnosis claims.
-- **Structured LLM output.** The plan prompt asks for a fixed structure so the UI can render it reliably; responses are cached so the user isn't billed a regeneration on every open.
-- **Secrets out of source.** Supabase config is read from environment variables (`.env` locally, EAS env for builds); see `.env.example`.
-- **Known limitation, being fixed:** the Claude call currently runs from the client, which means the API key ships inside the app binary. The fix (in progress) moves generation into a Supabase Edge Function so the key lives server-side and calls can be rate-limited per user.
+- **Structured LLM output.** Prompts require a fixed JSON structure so the UI renders reliably; responses are cached so plans aren't regenerated on every open.
+- **Secrets out of source.** App config is read from environment variables; see `.env.example`.
 
 ## Running locally
 ```bash
 npm install
-cp .env.example .env   # fill in your own Supabase + Anthropic keys
+cp .env.example .env   # fill in your own Supabase keys
 npx expo start
 ```
 Google Sign-In and RevenueCat need a development build (`eas build --profile development`), not Expo Go.
 
+Server side: run `supabase/ai_usage.sql` once, set the `ANTHROPIC_API_KEY` secret, and deploy `supabase/functions/hair-ai`.
+
 ## Roadmap
-- [ ] Move Claude calls to a Supabase Edge Function (server-side key, per-user rate limit)
+- [x] Move Claude calls to a Supabase Edge Function (server-side key, usage limits)
+- [x] Code-level allergen safety checks for plans and swaps
 - [ ] Progress photos (private, per-user storage with row-level security)
 - [ ] Public Play Store release
 - [ ] Photo-based hair assessment (planned, not yet built)

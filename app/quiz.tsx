@@ -168,11 +168,11 @@ const QUESTIONS: QuestionDef[] = [
     note: 'Select all that apply',
     feedback: {
       'None': "👍 No restrictions — we have the full menu to work with",
-      'Nuts': "Got it — all your recommendations will avoid these ingredients",
-      'Dairy': "Got it — all your recommendations will avoid these ingredients",
-      'Gluten': "Got it — all your recommendations will avoid these ingredients",
-      'Seafood': "Got it — all your recommendations will avoid these ingredients",
-      'Soy': "Got it — all your recommendations will avoid these ingredients",
+      'Nuts': "Got it — we'll keep these out of your plan. Always double-check ingredient labels.",
+      'Dairy': "Got it — we'll keep these out of your plan. Always double-check ingredient labels.",
+      'Gluten': "Got it — we'll keep these out of your plan. Always double-check ingredient labels.",
+      'Seafood': "Got it — we'll keep these out of your plan. Always double-check ingredient labels.",
+      'Soy': "Got it — we'll keep these out of your plan. Always double-check ingredient labels.",
     },
   },
   {

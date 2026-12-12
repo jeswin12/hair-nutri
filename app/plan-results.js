@@ -17,6 +17,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useQuiz } from './context/QuizContext';
 import { usePurchase } from './context/PurchaseContext';
 import { generateNutritionPlan } from '../lib/generatePlan';
+import { callAI } from '../lib/ai';
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 
@@ -25,27 +26,6 @@ function trimToTwoSentences(text) {
   const matches = text.match(/[^.!?]+[.!?]+/g);
   if (!matches || matches.length <= 2) return text;
   return matches.slice(0, 2).join('').trim();
-}
-
-async function callClaudeSwap(prompt) {
-  const response = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': process.env.EXPO_PUBLIC_ANTHROPIC_KEY,
-      'anthropic-dangerous-direct-browser-access': 'true',
-      'anthropic-version': '2023-06-01',
-    },
-    body: JSON.stringify({
-      model: 'claude-haiku-4-5-20251001',
-      max_tokens: 300,
-      messages: [{ role: 'user', content: prompt }],
-    }),
-  });
-  const data = await response.json();
-  const text = data.content[0].text;
-  const cleaned = text.replace(/```json/g, '').replace(/```/g, '').trim();
-  return JSON.parse(cleaned);
 }
 
 // ── Sub-components ─────────────────────────────────────────────────────────────
@@ -132,7 +112,7 @@ export default function PlanResultsScreen() {
     const timeout = new Promise((_, reject) =>
       setTimeout(
         () => reject(new Error('Plan generation is taking longer than expected. Please check your internet connection and try again.')),
-        30000
+        60000
       )
     );
 
@@ -148,25 +128,7 @@ export default function PlanResultsScreen() {
   const handleMealSwap = async (dayIndex, mealKey, mealText) => {
     setMealSwap({ dayIndex, mealKey, loading: true, alternatives: [], error: null });
     try {
-      const swapPrompt = `You are a hair nutrition expert.
-The user wants to swap this meal: "${mealText}"
-User details:
-- Diet type: ${dietType}
-- Allergies: ${allergies}
-- Cuisine preference: ${cuisine}
-- Cooking skill: ${cookingSkill}
-- Hair concern: ${hairConcern}
-
-Suggest exactly 2 alternative meals that:
-1. Strictly follow their diet type
-2. Avoid their allergies
-3. Match their cuisine preference
-4. Are similar in nutritional value for hair health
-5. Match their cooking skill complexity
-
-Return ONLY a valid JSON array with no markdown:
-["Alternative meal 1 description", "Alternative meal 2 description"]`;
-      const alts = await callClaudeSwap(swapPrompt);
+      const { alternatives: alts } = await callAI('meal_swap', { answers, mealText });
       setMealSwap(prev => ({ ...prev, loading: false, alternatives: Array.isArray(alts) ? alts : [] }));
     } catch {
       setMealSwap(prev => ({ ...prev, loading: false, error: 'Swap unavailable, try again' }));
@@ -196,22 +158,7 @@ Return ONLY a valid JSON array with no markdown:
     }
     setFoodSwap({ foodIndex, loading: true, alternatives: [], error: null });
     try {
-      const foodSwapPrompt = `You are a hair nutrition expert.
-The user wants to swap this power food: "${foodName}"
-User details:
-- Diet type: ${dietType}
-- Allergies: ${allergies}
-- Cuisine preference: ${cuisine}
-
-Suggest exactly 3 alternative foods that:
-1. Provide similar hair nutrition benefits
-2. Strictly follow their diet type
-3. Avoid their allergies
-4. Are accessible and commonly available
-
-Return ONLY a valid JSON array with no markdown:
-["Alternative food 1", "Alternative food 2", "Alternative food 3"]`;
-      const alts = await callClaudeSwap(foodSwapPrompt);
+      const { alternatives: alts } = await callAI('food_swap', { answers, foodName });
       setFoodSwap(prev => ({ ...prev, loading: false, alternatives: Array.isArray(alts) ? alts : [] }));
     } catch {
       setFoodSwap(prev => ({ ...prev, loading: false, error: 'Swap unavailable, try again' }));
